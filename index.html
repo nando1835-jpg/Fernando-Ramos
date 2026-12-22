@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equilíbrio — Tetris de Saúde Mental</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game">
+    <header class="title-block">
+      <h1>Equilíbrio 💛</h1>
+      <p class="subtitle">um Tetris sobre saúde mental</p>
+    </header>
+
+    <section class="panel stats" aria-label="Estatísticas">
+      <div class="stat"><span class="label">Pontuação</span><span id="score" class="value">0</span></div>
+      <div class="stat"><span class="label">Linhas</span><span id="lines" class="value">0</span></div>
+      <div class="stat"><span class="label">Nível</span><span id="level" class="value">1</span></div>
+      <div class="energy">
+        <div class="stat"><span class="label">Energia</span><span id="energy-text" class="value">70</span></div>
+        <div class="energy-track"><div id="energy-fill"></div></div>
+      </div>
+      <div id="mental-state" class="badge">☀️ Estável</div>
+      <div id="slowmo-note" class="badge slow" hidden>🕊️ Tempo abrandado</div>
+    </section>
+
+    <section class="board-wrap" aria-label="Tabuleiro">
+      <canvas id="board"></canvas>
+      <div id="overlay" class="overlay" hidden>
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-text"></p>
+        <button id="overlay-restart" type="button">Jogar outra vez</button>
+      </div>
+    </section>
+
+    <aside class="panel side" aria-label="Peças e controlos">
+      <h2>Seguinte</h2>
+      <div class="next-slot">
+        <canvas id="next0" width="96" height="96"></canvas>
+        <span class="item-label" id="next-label0"></span>
+      </div>
+      <div class="next-slot">
+        <canvas id="next1" width="96" height="96"></canvas>
+        <span class="item-label" id="next-label1"></span>
+      </div>
+      <div class="next-slot">
+        <canvas id="next2" width="96" height="96"></canvas>
+        <span class="item-label" id="next-label2"></span>
+      </div>
+
+      <h2>Guardada (C)</h2>
+      <div class="hold-slot">
+        <canvas id="hold" width="96" height="96"></canvas>
+      </div>
+
+      <div class="controls">
+        <button id="hold-btn" type="button">Guardar (C)</button>
+        <button id="ghost-btn" type="button" aria-pressed="true">Sombra: ligada (G)</button>
+        <button id="pause-btn" type="button">Pausa (P)</button>
+        <button id="restart-btn" type="button">Reiniciar</button>
+      </div>
+    </aside>
+  </main>
+
+  <p id="message" role="status"></p>
+
+  <section class="help">
+    <h2>Como jogar</h2>
+    <ul>
+      <li><strong>Movimento:</strong> ← → ou A/D · ↓ ou S desce · ↑ ou W roda · Espaço queda imediata</li>
+      <li><strong>Guardar peça (hold):</strong> C ou Shift · <strong>Sombra:</strong> G · <strong>Pausa:</strong> P ou Esc</li>
+      <li><strong>Energia:</strong> desgasta com o tempo e com peças colocadas sem limpar linhas. Limpar linhas recupera energia. Sem energia, o jogo termina.</li>
+      <li><strong>Dia estável</strong> (energia ≥ 50): a cada 10 linhas ativa o bónus <em>Fluxo de claridade</em>, que abranda o tempo.</li>
+      <li><strong>Dia difícil</strong> (energia &lt; 50): os itens aparecem com mais frequência e limpar linhas recupera o dobro de energia.</li>
+      <li><strong>Peças-item:</strong> peças especiais com um item que aplica o efeito ao serem colocadas:
+        <ul>
+          <li>🧘 <strong>Meditação:</strong> abranda o tempo durante 15s</li>
+          <li>📓 <strong>Diário:</strong> +30 de energia</li>
+          <li>🤝 <strong>Apoio:</strong> limpa a linha mais baixa do tabuleiro</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
